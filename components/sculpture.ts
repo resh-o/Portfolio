@@ -72,10 +72,10 @@ void main() {
   vec3 view = normalize(vec3(0.,0.,9.09) - point);
   vec3 r = reflect(-view,n);
   float sky = smoothstep(-.48,.65,r.y);
-  vec3 metal = mix(vec3(.074,.065,.059),vec3(.61,.55,.47),sky);
-  metal += vec3(.55,.51,.43) * smoothstep(.67,.91,dot(r,normalize(vec3(-.7,.65,.42))));
+  vec3 metal = mix(vec3(.074,.065,.059),vec3(.61,.59,.56),sky);
+  metal += vec3(.55,.53,.49) * smoothstep(.67,.91,dot(r,normalize(vec3(-.7,.65,.42))));
   metal += vec3(.71,.69,.65) * (1.-smoothstep(.04,.23,abs(r.y-.27+.21*r.x)));
-  metal += vec3(.32,.17,.095) * smoothstep(.15,.88,r.x-.5*r.y);
+  metal += vec3(.18,.14,.11) * smoothstep(.15,.88,r.x-.5*r.y);
   metal *= .82 + .18 * smoothstep(-1.3,.6,point.z);
   gl_FragColor = vec4(metal,1.);
 }`

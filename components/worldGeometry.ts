@@ -128,7 +128,7 @@ function workshop(mesh: Mesh) {
   }
 }
 
-function greenhouse(mesh: Mesh) {
+function greenhouse(mesh: Mesh | null, foliage = mesh) {
   const porcelain = material(0xd5ebe1, .45)
   const rim = material(0xf1efe0, .6)
   const reservoir = material(0x2a857d, .55)
@@ -140,22 +140,23 @@ function greenhouse(mesh: Mesh) {
     [material(0x60ac55, .4), material(0xb8e77c, .47)],
   ]
 
-  mesh.box([0, -.68, 0], [3.68, .32, 1.46], reservoir)
-  mesh.box([0, -.87, 0], [3.48, .07, 1.33], rubber)
-  mesh.box([0, -.46, 0], [3.75, .17, 1.55], porcelain)
+  mesh?.box([0, -.68, 0], [3.68, .32, 1.46], reservoir)
+  mesh?.box([0, -.87, 0], [3.48, .07, 1.33], rubber)
+  mesh?.box([0, -.46, 0], [3.75, .17, 1.55], porcelain)
   for (const side of [-1, 1]) {
-    mesh.box([0, -.36, .73 * side], [3.78, .07, .09], rim)
-    mesh.box([0, -.67, .735 * side], [2.77, .085, .014], water)
+    mesh?.box([0, -.36, .73 * side], [3.78, .07, .09], rim)
+    mesh?.box([0, -.67, .735 * side], [2.77, .085, .014], water)
   }
-  mesh.box([1.75, -.37, 0], [.15, .09, 1.4], rim)
-  mesh.box([-1.75, -.37, 0], [.15, .09, 1.4], rim)
-  mesh.box([1.48, -.53, .72], [.26, .18, .14], rubber)
-  mesh.box([1.48, -.53, .8], [.1, .055, .018], water)
+  mesh?.box([1.75, -.37, 0], [.15, .09, 1.4], rim)
+  mesh?.box([-1.75, -.37, 0], [.15, .09, 1.4], rim)
+  mesh?.box([1.48, -.53, .72], [.26, .18, .14], rubber)
+  mesh?.box([1.48, -.53, .8], [.1, .055, .018], water)
 
   for (const [plant, x] of [-1.12, 0, 1.12].entries()) {
     const z = plant === 1 ? -.06 : .13
-    mesh.rod([x, -.42, z], [x, -.29, z], .23, .29, rubber)
-    mesh.rod([x, -.29, z], [x, -.27, z], .3, .29, reservoir)
+    mesh?.rod([x, -.42, z], [x, -.29, z], .23, .29, rubber)
+    mesh?.rod([x, -.29, z], [x, -.27, z], .3, .29, reservoir)
+    if (!foliage) continue
     for (let layer = 0; layer < 3; layer++) {
       for (let index = 0; index < 7; index++) {
         const angle = index * tau / 7 + plant * .6 + layer * .78
@@ -173,10 +174,10 @@ function greenhouse(mesh: Mesh) {
             z + reach * u * directionZ + shift * directionX]
         }
         const palette = leaves[(index + layer + plant) % leaves.length]
-        mesh.surface(15, 6, at, (_, v) => v < .5 ? palette[0] : palette[1])
+        foliage.surface(15, 6, at, (_, v) => v < .5 ? palette[0] : palette[1])
         for (let rib = 1; rib < 8; rib++) {
           const u = rib / 9
-          mesh.rod(at(u, .5), at(u + .07, (rib % 2) * .8 + .1), .004, .0012, palette[1], 4)
+          foliage.rod(at(u, .5), at(u + .07, (rib % 2) * .8 + .1), .004, .0012, palette[1], 4)
         }
       }
     }
@@ -298,7 +299,7 @@ const sphere = (m: Mesh, [x,y,z]: Point, [rx,ry,rz]: Point, color: Material) =>
     return [x+rx*Math.sin(a)*Math.cos(b),y+ry*Math.cos(a),z+rz*Math.sin(a)*Math.sin(b)]
   },color)
 
-function studioWorkshop(m: Mesh) {
+function studioWorkshop(m: Mesh, moving = m) {
   const amber=material(0xf3973d,.55), cream=material(0xfce1ac,.42), steel=material(0x91b6bd,.87),
     teal=material(0x20585b,.45), deep=material(0x15393d,.4), burnt=material(0xc9562c,.5), wood=material(0xbf7040,.48)
   m.box([0,-2.78,0],[27,.36,22],material(0xe58d56,.23))
@@ -334,7 +335,7 @@ function studioWorkshop(m: Mesh) {
   m.box([1.42,-.52,.64],[.39,.055,.11],steel)
   m.rod([.32,-.60,-1.34],[.32,-.29,-1.34],.32,.32,amber,30)
   m.rod([.34,-.277,-1.34],[.34,-.266,-1.34],.23,.23,deep,30)
-  m.rod([.62,-.59,-1.32],[1.35,-.59,-.87],.038,.038,amber)
+  moving.rod([.62,-.59,-1.32],[1.35,-.59,-.87],.038,.038,amber)
   for(const x of [-3.44,-2.71,-1.98]) {
     m.rod([x,.54,-2.73],[x+.15,1.27,-2.70],.088,.098,steel)
     m.rod([x+.15,1.25,-2.70],[x+.30,1.66,-2.69],.126,.126,x>-2.2?amber:deep)
@@ -350,7 +351,7 @@ function studioWorkshop(m: Mesh) {
   m.rod([2.55,1.809,-1.55],[2.55,1.824,-1.55],.56,.56,material(0xffe5a8,-1),42)
 }
 
-function studioGreenhouse(m: Mesh) {
+function studioGreenhouse(m: Mesh, moving = m) {
   const mint=material(0x77e4ad,.38), dark=material(0x116a62,.48), floor=material(0x247f8a,.42),
     white=material(0xe8fff1,.62), magenta=material(0xe66bc5,.4), light=material(0xa4ffed,-1)
   m.box([0,-2.68,-.4],[25,.3,19],floor)
@@ -379,7 +380,8 @@ function studioGreenhouse(m: Mesh) {
     for(const x of [-2.7,2.7]) m.rod([x,2.18,z],[x,2.55,z],.022,.022,white,8)
   }
   for(const [z,y,f] of [[-1.83,.28,.92],[.19,-.35,1.12],[2.06,-.94,.95]]) {
-    placed(m,greenhouse,[-.53,y,z],f)
+    placed(m, tray => greenhouse(tray, null), [-.53,y,z], f)
+    placed(moving, leaves => greenhouse(null, leaves), [-.53,y,z], f)
     for(const x of [-2.03,.99]) m.box([x,(-2.51+y-.83*f)/2,z],[.17,y-.83*f+2.51,.19],dark)
     m.box([-.53,y-.90*f,z],[3.47*f,.11,1.36*f],dark)
   }
@@ -426,13 +428,13 @@ function island(m: Mesh, cx: number, cz: number, radius: number, phase: number) 
   }
 }
 
-function studioVoyage(m: Mesh) {
+function studioVoyage(m: Mesh, moving = m) {
   const aqua=material(0x1698ae,.52), paper=material(0xffefd1,.3), peach=material(0xf69866,.5), blue=material(0x155caa,.55), red=material(0xe75040,.52)
-  m.box([0,-.55,-2],[32,.23,24],aqua)
+  m.box([0,-.55,-2],[150,.23,150],aqua)
   island(m,-3.22,-1.56,2.18,1.3)
   island(m,2.83,-2.05,1.80,.7)
   island(m,4.08,2.7,1.49,.4)
-  placed(m,voyage,[-.17,-.08,1.34],.56,.39,.035)
+  placed(moving,voyage,[-.17,-.08,1.34],.56,.39,.035)
   for(const [x,y,z,w,h] of [[-3.85,.30,-1.86,.5,.6],[-3.24,.255,-1.17,.47,.46],[-2.76,.18,-1.88,.53,.59],[-3.43,.24,-2.4,.68,.55],[2.67,.34,-2.11,.54,.69],[3.29,.24,-1.73,.6,.43],[3.40,.14,-2.51,.55,.36]]) {
     m.box([x,y+h/2,z],[w,h,w*.78],paper)
     m.box([x,y+h+.03,z],[w*1.07,.08,w*.82],x>0?blue:peach)
@@ -460,7 +462,7 @@ function studioVoyage(m: Mesh) {
   // Sea foam follows the wake and soft swells near the coast.
   for(let j=0;j<13;j++) {
     const x=-1.04-j*.22,z=1.64+j*.084,r=.14+j*.022
-    m.rod([x,-.423,z],[x-.112,-.423,z+r],.011,.011,material(0xc1ffde,-.3),5)
+    moving.rod([x,-.423,z],[x-.112,-.423,z+r],.011,.011,material(0xc1ffde,-.3),5)
   }
 }
 
@@ -469,4 +471,13 @@ export function makeDiorama(id: SceneId) {
   const environments={tradesman:studioWorkshop,'smart-hydro':studioGreenhouse,'smart-x':studioOrbit,odyssey:studioVoyage}
   environments[id](mesh)
   return mesh.data()
+}
+
+/** Keep the original diorama layout, with only the scroll-driven props separated. */
+export function makeLiveDiorama(id: SceneId) {
+  const scenery = new Mesh()
+  const moving = new Mesh()
+  const environments = { tradesman: studioWorkshop, 'smart-hydro': studioGreenhouse, 'smart-x': studioOrbit, odyssey: studioVoyage }
+  environments[id](scenery, moving)
+  return { scenery: scenery.data(), moving: moving.data() }
 }

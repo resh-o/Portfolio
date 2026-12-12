@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
   const resend = new Resend(apiKey)
 
   try {
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: FROM,
       to: TO,
       replyTo: email.trim(),
@@ -52,6 +52,7 @@ export async function POST(request: NextRequest) {
       ].join('\n'),
     })
 
+    if (error) throw error
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('[contact] Resend error:', err)
