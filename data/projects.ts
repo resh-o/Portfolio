@@ -14,13 +14,16 @@ export interface Project {
   description: string
   problem: string
   tech: string[]
-  status: ProjectStatus
+  status?: ProjectStatus
+  kind?: string
   github?: string
   /** Source is a private repo: show a label instead of a GitHub link. */
   privateRepo?: boolean
   liveSiteUrl?: string
   features: string[]
-  learned: string
+  contribution?: string
+  demo?: { video: string; poster: string }
+  learned?: string
   featured: boolean
   year: string
   /** Verified headline numbers, shown only where they exist. */
@@ -30,7 +33,6 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // ── Featured ──────────────────────────────────────────
   {
     no: '01',
     id: 'tradesman',
@@ -60,33 +62,74 @@ export const projects: Project[] = [
     learned:
       'End-to-end SaaS architecture, orchestrating multiple AI and payment APIs, and the discipline of shipping a real product that people rely on to get paid.',
     featured: true,
-    year: '2024',
+    year: '2026',
   },
   {
     no: '02',
-    id: 'techmove',
-    name: 'TechMove',
-    tagline: 'An enterprise goods logistics management system.',
+    id: 'smart-hydro',
+    name: 'SmartHydro',
+    kind: 'Team project',
+    tagline: 'An IoT hydroponics system for growers in Namibia.',
     description:
-      'An enterprise goods logistics management system built with ASP.NET Core and C#, applying Gang-of-Four design patterns (Factory, Strategy, Observer) for extensibility, and Dockerized for portable deployment.',
+      'SmartHydro connects a growing system to a web dashboard and an Android app. Our team designed it for hydroponic growers in Namibia, with an ESP32 at the growing unit and a shared API behind both apps.',
     problem:
-      'Enterprise logistics software has to grow without constant rewrites. TechMove leans on classic design patterns so new behaviour drops in cleanly, and ships in a container for reproducible, portable deployment.',
-    tech: ['ASP.NET Core', 'C#', 'Docker'],
-    status: 'Completed',
-    privateRepo: true,
+      'Operators need to see what is happening at the growing unit. The device, the web dashboard and the phone app all need a consistent view of the same system.',
+    contribution:
+      'I mapped the system architecture, designed the web interface mockups and worked with a teammate on the ASP.NET Core API and its PostgreSQL database. On Android, I worked on the operator registration flow.',
     features: [
-      'Enterprise goods logistics management',
-      'Gang-of-Four patterns (Factory, Strategy, Observer) for extensibility',
-      'Built on ASP.NET Core and C#',
-      'Dockerized for portable, reproducible deployment',
+      'ESP32 integration for the hydroponic growing unit',
+      'Web and Android interfaces backed by a shared API',
+      'Operator registration in the Android app',
     ],
-    learned:
-      'Applying Gang-of-Four design patterns to keep an enterprise codebase extensible, and containerising a .NET application for portable deployment.',
+    tech: ['ESP32', 'ASP.NET Core', 'Android', 'C#', 'PostgreSQL', 'Entity Framework Core'],
     featured: true,
-    year: '', // not displayed; left blank rather than guessing a date
+    year: '2026',
   },
   {
     no: '03',
+    id: 'smart-x',
+    name: 'Smart-X',
+    kind: 'University project',
+    tagline: 'A satellite operations dashboard with real orbital positions and simulated spacecraft health.',
+    description:
+      'Smart-X plots satellites on a globe using position data from N2YO. A separate simulation supplies battery, temperature and transponder readings so the same dashboard can show where a satellite is and how it might be performing.',
+    problem:
+      'A position on a globe tells you where a satellite is. Monitoring a fleet also means tracking changing readings and seeing how a command can reach the ground.',
+    contribution:
+      'I built the telemetry API and React dashboard, streamed updates with SignalR and batched position requests to work within the source API’s rate limit.',
+    features: [
+      'Orbital positions from N2YO plotted on a globe',
+      'Simulated health readings streamed to the dashboard',
+      'A command stream and a network map showing routes to ground stations',
+    ],
+    tech: ['React', 'SignalR', 'ASP.NET Core', 'C#', 'Azure SQL', 'N2YO'],
+    demo: { video: '/demos/smart-x.mp4', poster: '/work/smart-x.webp' },
+    featured: true,
+    year: '2026',
+  },
+  {
+    no: '04',
+    id: 'odyssey',
+    name: 'Odyssey',
+    kind: 'Team project',
+    tagline: 'A shared Android trip planner that keeps working when travellers lose signal.',
+    description:
+      'Odyssey brings a group’s itinerary, tickets and shared expenses into one Android app. Travellers can draft a day-by-day plan with Gemini, edit it together and carry their boarding passes offline.',
+    problem:
+      'Group trips often spread across chat threads, spreadsheets and booking emails. That becomes especially awkward when the group needs a ticket or a plan somewhere with poor reception.',
+    contribution:
+      'My focus was offline mode. I worked on local storage with Room and synchronising changes when the phone reconnects.',
+    features: [
+      'Editable itineraries with optional AI-assisted planning',
+      'An offline ticket wallet and local changes that sync on reconnection',
+      'Shared expenses with currency conversion and settlement calculations',
+    ],
+    tech: ['Kotlin', 'Jetpack Compose', 'Room', 'ASP.NET Core', 'Gemini', 'Mapbox'],
+    featured: true,
+    year: '2026',
+  },
+  {
+    no: '05',
     id: 'agora',
     name: 'Agora',
     tagline: 'A multi-persona AI debate tool that runs in your terminal.',
@@ -106,58 +149,8 @@ export const projects: Project[] = [
     ],
     learned:
       'Persona engineering with LLMs and holding a consistent voice across long conversations, plus clean Python architecture for multi-agent session state.',
-    featured: true,
-    year: '2024',
-  },
-
-  // ── More builds ───────────────────────────────────────
-  {
-    no: '04',
-    id: 'zentara',
-    name: 'Zentara',
-    tagline: 'A local-first AI chat app. Nothing leaves your machine.',
-    description:
-      'A minimal AI chatbot with a React front end and a Node.js back end that runs entirely on your own hardware using Ollama. No cloud, no API costs, no data leaving the machine.',
-    problem:
-      'Mainstream chatbots send your conversations to third-party servers. Zentara runs the model locally, so chats stay private, cost nothing to run, and work offline.',
-    tech: ['React', 'Node.js', 'Express', 'Ollama', 'Llama 3.2'],
-    status: 'Completed',
-    github: 'https://github.com/resh-o/Zentara',
-    features: [
-      'Real-time chat powered by a local model via Ollama',
-      'Session memory preserved across conversations',
-      'Message history persistence',
-      'Clean, minimal chat interface',
-      'Zero external API calls (capable of running fully offline)',
-    ],
-    learned:
-      'The trade-offs of local LLM inference versus cloud APIs, full-stack JavaScript architecture, and what privacy-first design actually demands at the system level.',
     featured: false,
     year: '2024',
-  },
-  {
-    no: '05',
-    id: 'cmcs',
-    name: 'Contract Monthly Claim System',
-    tagline: 'End-to-end claims management for contract lecturers.',
-    description:
-      'A full-stack ASP.NET Core MVC web application that runs the monthly claims lifecycle for contract lecturers, from submission through coordinator review to academic-manager approval.',
-    problem:
-      'Contract lecturers deal with manual, paper-heavy claims. This system digitises the whole workflow with a role-appropriate dashboard for each stakeholder.',
-    tech: ['ASP.NET Core MVC', 'C#', 'SQL Server', 'HTML', 'CSS'],
-    status: 'Completed',
-    github: 'https://github.com/resh-o/Contract-Monthly-Claim-System',
-    features: [
-      'Role-based dashboards: Lecturer, Programme Coordinator, Academic Manager',
-      'Claim submission with supporting-document uploads',
-      'Multi-stage approval workflow',
-      'Search and filter across claim data',
-      'Role-based access control throughout',
-    ],
-    learned:
-      'MVC architecture in the .NET ecosystem, role-based access control, and designing UX for data-heavy, multi-user approval workflows.',
-    featured: false,
-    year: '2023',
   },
   {
     no: '06',

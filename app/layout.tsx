@@ -1,30 +1,23 @@
 import type { Metadata } from 'next'
-import { Unbounded, Hanken_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const unbounded = Unbounded({
-  subsets: ['latin'],
-  variable: '--font-unbounded',
-  display: 'swap',
-  weight: ['500', '600', '700', '800'],
-})
-
-const hanken = Hanken_Grotesk({
-  subsets: ['latin'],
+const hanken = localFont({
+  src: '../public/fonts/hanken-grotesk-latin.woff2',
   variable: '--font-hanken',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: '100 900',
 })
 
 const title = 'Reshaan Govender, Developer & Builder'
 const description =
-  'Reshaan Govender is a developer and builder in Gqeberha, South Africa, who ships real tools, including Tradesman, a live AI quoting product for South African tradespeople.'
+  'Software projects by Reshaan Govender in Gqeberha, South Africa. Explore SmartHydro, the Smart-X satellite dashboard, Odyssey and Tradesman.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://reshaan.com'),
   title,
   description,
-  keywords: ['Reshaan Govender', 'developer', 'builder', 'portfolio', 'Next.js', 'AI', 'South Africa', 'Gqeberha', 'Tradesman'],
+  keywords: ['Reshaan Govender', 'developer', 'builder', 'portfolio', 'Next.js', 'AI', 'South Africa', 'Gqeberha', 'SmartHydro', 'Smart-X', 'Odyssey', 'Tradesman'],
   authors: [{ name: 'Reshaan Govender' }],
   creator: 'Reshaan Govender',
   openGraph: {
@@ -47,11 +40,11 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t===
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${unbounded.variable} ${hanken.variable}`}>
+      <body className={hanken.variable}>
         {children}
       </body>
     </html>
