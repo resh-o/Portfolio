@@ -1,20 +1,20 @@
 import { Arrow } from './Studio'
-import ProjectPreview from './ProjectPreview'
+import WorkshopFilm from './WorkshopFilm'
 
 export default function Hero() {
   return (
-    <section className="hero" aria-labelledby="name-heading">
-      <div className="hero-inner frame">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="signal" /> Software developer · South Africa</p>
-          <h1 id="name-heading"><span>Reshaan</span><span>Govender<span className="hero-period">.</span></span></h1>
-          <p className="intro">I build software that connects to the world outside the screen, from a tradesperson’s next quote to the position of a satellite.</p>
-          <div className="actions">
-            <a className="btn primary" href="#work">Explore my work <Arrow direction="down" /></a>
-            <a className="text-link" href="#about">About me <Arrow direction="right" /></a>
+    <section className="opening" aria-labelledby="name-heading">
+      <WorkshopFilm />
+      <div className="opening-inner frame">
+        <div className="opening-copy">
+          <p className="opening-byline">Reshaan Govender <span aria-hidden="true">/</span> Software developer</p>
+          <h1 id="name-heading">The job’s done.<br /><em>The quote isn’t.</em></h1>
+          <p>I build software around moments like this. Start in a South African workshop, where a day’s work still has to become a quote.</p>
+          <div className="opening-actions">
+            <a className="btn story-button" href="#work">Follow the quote <Arrow direction="down" /></a>
+            <a className="story-link" href="#library">Browse projects <Arrow direction="right" /></a>
           </div>
         </div>
-        <ProjectPreview />
       </div>
     </section>
   )

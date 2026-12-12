@@ -1,14 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { featuredProjects, projects } from '@/data/projects'
-import FeaturedProject from './FeaturedProject'
+import { projects } from '@/data/projects'
 import ProjectCard from './ProjectCard'
-import { SectionHeading } from './Studio'
-import { useActiveWorld } from './useActiveWorld'
 
 export default function Projects() {
-  const { activeWorld, worlds } = useActiveWorld()
   const [query, setQuery] = useState('')
   const words = query.trim().toLowerCase().split(/\s+/)
   const nameQuery = query.toLowerCase().replace(/[.\s-]/g, '')
@@ -19,21 +15,6 @@ export default function Projects() {
   })
 
   return (
-    <>
-      <section id="work" className="project-showcase" aria-label="Selected work">
-        <div className="work-index"><div className="frame work-heading">
-          <SectionHeading>Selected work</SectionHeading>
-          <nav className="work-links" aria-label="Featured projects">
-            {featuredProjects.map(project => <a key={project.id} href={`#work-${project.id}`}>{project.name}</a>)}
-          </nav>
-        </div>
-        </div>
-        <div className="project-worlds" ref={worlds}>
-          {featuredProjects.map(project => (
-            <FeaturedProject key={project.id} project={project} live={activeWorld === `work-${project.id}`} />
-          ))}
-        </div>
-      </section>
       <section id="library" className="library section" aria-labelledby="library-title">
         <div className="frame">
         <div className="library-heading"><h2 id="library-title">Project library</h2>
@@ -56,6 +37,5 @@ export default function Projects() {
         </div>
         </div>
       </section>
-    </>
   )
 }

@@ -57,7 +57,7 @@ export default function ProjectPage({ params }: PageProps) {
   if (!project) notFound()
   const next = projects[(index + 1) % projects.length]
   const flow = flows[project.id]
-  const cover = project.id === 'tradesman' ? '/work/workshop.webp' : `/work/scenes/${project.id}.webp`
+  const cover = project.id === 'tradesman' ? '/work/film/workshop.webp' : project.demo?.poster
 
   return (
     <div id="top">
@@ -81,7 +81,7 @@ export default function ProjectPage({ params }: PageProps) {
             </div>
           </div>
         </header>
-        {project.featured && <div className={`project-cover frame project-cover-${project.id}`}>
+        {cover && <div className={`project-cover frame project-cover-${project.id}`}>
           <Image src={cover} alt="" fill priority sizes="(max-width: 760px) 90vw, 85vw" />
         </div>}
         <div className="frame project-article">
