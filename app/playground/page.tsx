@@ -18,6 +18,7 @@ export default function Playground() {
       <header className="project-header">
         <h1>Playground</h1>
         <p className="project-lede">Small experiments in motion and rendering.</p>
+        <Link className="text-link" href="/playground/odyssey">Try the Odyssey night ferry study <Arrow /></Link>
       </header>
       <section id="orbits" className="section playground-grid">
         <div>
