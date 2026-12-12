@@ -5,7 +5,7 @@ import ThemeToggle from './ThemeToggle'
 import { Arrow, Wordmark } from './Studio'
 
 const links = [
-  ['Work', '#work'], ['Library', '#library'], ['About', '#about'], ['Education', '#education'], ['Toolkit', '#skills'],
+  ['Work', '/#work'], ['Library', '/#library'], ['About', '/#about'], ['Playground', '/playground'], ['Education', '/#education'], ['Toolkit', '/#skills'],
 ]
 
 export default function Navigation() {
@@ -37,11 +37,11 @@ export default function Navigation() {
       <a className="skip" href="#main-content">Skip to content</a>
       <nav className="frame nav-inner" aria-label="Main navigation">
         <Wordmark />
-        <div className="desktop-links">{links.slice(0, 3).map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
-        <div className="nav-actions"><ThemeToggle /><a href="#contact" className="nav-cta" onClick={() => setOpen(false)}>Get in touch <Arrow /></a>
+        <div className="desktop-links">{links.slice(0, 4).map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
+        <div className="nav-actions"><ThemeToggle /><a href="/#contact" className="nav-cta" onClick={() => setOpen(false)}>Get in touch <Arrow /></a>
           <button className="menu-button" ref={trigger} aria-controls="mobile-links" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         </div>
-        <div id="mobile-links" className="mobile-links" hidden={!open}>{[...links, ['Contact', '#contact']].map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label} <Arrow /></a>)}</div>
+        <div id="mobile-links" className="mobile-links" hidden={!open}>{[...links, ['Contact', '/#contact']].map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label} <Arrow /></a>)}</div>
       </nav>
     </header>
   )

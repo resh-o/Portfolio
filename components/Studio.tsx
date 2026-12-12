@@ -9,7 +9,7 @@ export function Arrow({ direction = 'up-right' }: { direction?: 'up-right' | 'ri
 }
 
 export function Wordmark() {
-  return <a className="wordmark" href="#top" aria-label="Reshaan Govender, back to top"><span aria-hidden="true">rg<i>.</i></span> Reshaan Govender</a>
+  return <a className="wordmark" href="/#top" aria-label="Reshaan Govender, back to top"><span aria-hidden="true">rg<i>.</i></span> Reshaan Govender</a>
 }
 
 export function SectionHeading({ children, aside }: { children: ReactNode; aside?: ReactNode }) {

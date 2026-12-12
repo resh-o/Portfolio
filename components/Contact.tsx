@@ -16,6 +16,7 @@ const empty = { name: '', email: '', message: '' }
 
 export default function Contact() {
   const [state, setState] = useState<FormState>('idle')
+  const [copyStatus, setCopyStatus] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
   const [values, setValues] = useState(empty)
 
@@ -59,8 +60,16 @@ export default function Contact() {
     }
 
   return <section id="contact" className="contact-panel"><div className="frame section">
-    <div className="contact-grid"><div className="contact-info"><h2>Get in touch</h2><p className="prose">Have a project in mind?</p>
+    <div className="contact-grid"><div className="contact-info"><h2>Let’s build something.</h2><p className="prose">Have a project or a role in mind? I’d like to hear about it.</p>
       <a href={`mailto:${EMAIL}`} className="email-link">{EMAIL} <Arrow /></a>
+      <div className="copy-email"><button type="button" className="text-link" onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(EMAIL)
+          setCopyStatus('Email copied.')
+        } catch {
+          setCopyStatus('Select the email address to copy it.')
+        }
+      }}>Copy email</button><span role="status">{copyStatus}</span></div>
       <div className="actions">{socials.map(s => <a key={s.label} className="text-link" href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}</div>
     </div>
     {state === 'success' ? <div className="form-success" role="status"><h3>Message sent.</h3><p>Thanks for reaching out. I’ll get back to you soon.</p></div> :

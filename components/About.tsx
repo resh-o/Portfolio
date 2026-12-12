@@ -6,9 +6,13 @@ export default function About() {
     <div className="about-grid">
       <h2>About me</h2>
       <div>
-        <p className="statement">I like software that earns a place in someone’s workday.</p>
+        <p className="statement">I like building things people can put to work.</p>
         <div className="prose"><p>I’m a third-year Computer Science student at Emeris University in Gqeberha. I built <a href="https://tradesman.to" target="_blank" rel="noreferrer">Tradesman</a> around a task that eats into a tradesperson’s evening: turning a job description into an itemised quote.</p>
-        <p>Alongside my degree, I experiment with local language models, build tools for the terminal, and work on keeping the code simple enough to change.</p></div>
+        <p>My team projects have taken me from greenhouse hardware to satellite telemetry. I’m drawn to the engineering between systems, whether that means keeping a trip planner usable offline or getting a device and two apps to agree on the same data.</p></div>
+        <div className="about-exploring">
+          <h3>Currently exploring</h3>
+          <p>Running language models locally and building small terminal tools.</p>
+        </div>
         <Academics />
         <Skills />
       </div>

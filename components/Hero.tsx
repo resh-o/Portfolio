@@ -1,19 +1,20 @@
 import { Arrow } from './Studio'
-import KineticStudy from './KineticStudy'
+import ProjectPreview from './ProjectPreview'
 
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="name-heading">
       <div className="hero-inner frame">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="signal" /> Software developer</p>
-          <h1 id="name-heading"><span>Reshaan</span><span>Govender</span></h1>
-          <p className="intro">I build quoting tools, hydroponic systems, satellite dashboards, and travel apps that work offline.</p>
+          <p className="eyebrow"><span className="signal" /> Software developer · South Africa</p>
+          <h1 id="name-heading"><span>Reshaan</span><span>Govender<span className="hero-period">.</span></span></h1>
+          <p className="intro">I build software that connects to the world outside the screen, from a tradesperson’s next quote to the position of a satellite.</p>
           <div className="actions">
             <a className="btn primary" href="#work">Explore my work <Arrow direction="down" /></a>
+            <a className="text-link" href="#about">About me <Arrow direction="right" /></a>
           </div>
         </div>
-        <KineticStudy />
+        <ProjectPreview />
       </div>
     </section>
   )

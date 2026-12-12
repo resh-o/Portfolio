@@ -1,11 +1,12 @@
 'use client'
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { MathUtils, type Mesh, type PerspectiveCamera } from 'three'
 import { makeLiveDiorama, type SceneId } from './worldGeometry'
 import { buildWorldMesh, finishes } from './worldMaterials'
 import OrbitalEnvironment from './OrbitalEnvironment'
+import WorkshopTablet from './WorkshopTablet'
 
 type Point = [number, number, number]
 type Shot = {
@@ -20,7 +21,7 @@ type Shot = {
 }
 
 const shots: Record<SceneId, Shot> = {
-  tradesman: { eye: [5.7, 3.8, 10.8], target: [0, -.12, -.3], lens: .282, key: [-3, 6, 6], keyColor: '#ffdeb7', fill: '#a1d7de', background: '#704b46', rightAligned: false },
+  tradesman: { eye: [4.9, 2.65, 9.8], target: [.05, -.15, -.25], lens: .28, key: [-4, 6, 3], keyColor: '#ffddaf', fill: '#928782', background: '#3d3026', rightAligned: false },
   'smart-hydro': { eye: [5.8, 3.9, 10.9], target: [0, .03, -.21], lens: .299, key: [-4, 6, 5], keyColor: '#d7fff2', fill: '#cdb7ff', background: '#214e59', rightAligned: true },
   'smart-x': { eye: [1.5, 1.8, 11.5], target: [0, -.68, -1.17], lens: .283, key: [-4, 4, 6], keyColor: '#fcf0db', fill: '#7898ff', background: '#0d1230', rightAligned: false },
   odyssey: { eye: [3.65, 7.4, 10.8], target: [0, -.09, -.54], lens: .272, key: [-4, 7, 4], keyColor: '#ffdfae', fill: '#91e4fa', background: '#288f9f', rightAligned: true },
@@ -82,15 +83,19 @@ function World({ id, stage, onReady, onLost }: {
     const target = scrollProgress(stage.current)
     const eased = MathUtils.damp(progress.current ?? target, target, 15, Math.min(delta, .08))
     progress.current = Math.abs(eased - target) < .001 ? target : eased
-    const p = progress.current
+    const rawProgress = progress.current
+    // The active canvas covers the middle of the section’s viewport travel.
+    const p = MathUtils.smoothstep(rawProgress, .24, .76)
     const entrance = MathUtils.smoothstep(p, 0, .35)
     const exit = MathUtils.smoothstep(p, .68, 1)
     const travel = (entrance * .7 + p * .25 + exit * .05 - .52) * (portrait ? .48 : 1)
     const view = camera as PerspectiveCamera
     view.position.set(shot.eye[0] + travel * 1.15, shot.eye[1] - travel * .43, shot.eye[2] - travel * 1.02)
-    view.lookAt(shot.target[0] + travel * .18, shot.target[1], shot.target[2])
-    view.fov = MathUtils.radToDeg(2 * Math.atan(shot.lens * (portrait ? 1.46 : 1.12)))
-    const shiftX = portrait ? 0 : shot.rightAligned ? .30 : -.30
+    const focus = id === 'tradesman' ? (p - .5) * .30 : 0
+    view.lookAt(shot.target[0] + travel * .18 + focus, shot.target[1] - focus * .18, shot.target[2])
+    const portraitLens = id === 'tradesman' || id === 'smart-x' ? 1.65 : 1.46
+    view.fov = MathUtils.radToDeg(2 * Math.atan(shot.lens * (portrait ? portraitLens : 1.12)))
+    const shiftX = portrait ? (id === 'tradesman' ? -.14 : 0) : shot.rightAligned ? .30 : -.35
     view.setViewOffset(size.width, size.height, size.width * shiftX / 2, size.height * (portrait ? .30 : .10) / 2, size.width, size.height)
 
     if (foreground.current) {
@@ -116,18 +121,22 @@ function World({ id, stage, onReady, onLost }: {
       painted.current = true
       readyFrame.current = requestAnimationFrame(onReady)
     }
-    if (p !== target && !document.hidden) invalidate()
+    if (rawProgress !== target && !document.hidden) invalidate()
   })
 
   return <>
     <color attach="background" args={[shot.background]} />
-    <hemisphereLight args={['#fffaf0', shot.fill, id === 'smart-x' ? .83 : 1.12]} />
+    <hemisphereLight args={['#fffaf0', shot.fill, id === 'smart-x' ? .65 : .98]} />
+    {id === 'tradesman' && <pointLight position={[2.55, 1.66, -1.55]} color="#ffcd83" intensity={11} distance={6} decay={2} />}
+    {id === 'smart-hydro' && <pointLight position={[-1.5, 1.86, .50]} color="#d6ffdd" intensity={6.5} distance={5} decay={2} />}
+    <directionalLight position={[2, 4, -5]} color={shot.fill} intensity={id === 'smart-x' ? 1.4 : .65} />
     <directionalLight position={shot.key} color={shot.keyColor} intensity={id === 'smart-x' ? 2.25 : 2}
       castShadow={!portrait} shadow-mapSize={[1024, 1024]} shadow-camera-left={-8}
       shadow-camera-right={8} shadow-camera-top={6} shadow-camera-bottom={-6}
-      shadow-normalBias={.035} shadow-radius={3} />
+      shadow-normalBias={.035} shadow-radius={4} />
     <mesh geometry={geometry.scenery} material={finishes} castShadow receiveShadow dispose={null} />
     {geometry.moving && <mesh ref={foreground} geometry={geometry.moving} material={finishes} castShadow receiveShadow dispose={null} />}
+    {id === 'tradesman' && <Suspense fallback={null}><WorkshopTablet /></Suspense>}
     {id === 'smart-x' && <OrbitalEnvironment earth={earth} clouds={clouds} marker={marker} />}
   </>
 }

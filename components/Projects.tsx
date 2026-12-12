@@ -1,16 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import { featuredProjects, projects, type Project } from '@/data/projects'
+import { featuredProjects, projects } from '@/data/projects'
 import FeaturedProject from './FeaturedProject'
 import ProjectCard from './ProjectCard'
-import ProjectModal from './ProjectModal'
 import { SectionHeading } from './Studio'
 import { useActiveWorld } from './useActiveWorld'
 
 export default function Projects() {
   const { activeWorld, worlds } = useActiveWorld()
-  const [active, setActive] = useState<Project | null>(null)
   const [query, setQuery] = useState('')
   const words = query.trim().toLowerCase().split(/\s+/)
   const nameQuery = query.toLowerCase().replace(/[.\s-]/g, '')
@@ -32,7 +30,7 @@ export default function Projects() {
         </div>
         <div className="project-worlds" ref={worlds}>
           {featuredProjects.map(project => (
-            <FeaturedProject key={project.id} project={project} live={activeWorld === `work-${project.id}` && !active} onOpen={() => setActive(project)} />
+            <FeaturedProject key={project.id} project={project} live={activeWorld === `work-${project.id}`} />
           ))}
         </div>
       </section>
@@ -52,13 +50,12 @@ export default function Projects() {
         </div>
         <div className="archive">
           {matches.map(project => (
-            <ProjectCard key={project.id} project={project} onOpen={() => setActive(project)} />
+            <ProjectCard key={project.id} project={project} />
           ))}
           {matches.length === 0 && <div className="empty-results"><p>No projects match “{query}”.</p><button className="text-link" onClick={() => setQuery('')}>Clear search</button></div>}
         </div>
         </div>
       </section>
-      {active && <ProjectModal project={active} onClose={() => setActive(null)} />}
     </>
   )
 }
