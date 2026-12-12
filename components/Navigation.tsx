@@ -37,13 +37,12 @@ export default function Navigation() {
       <a className="skip" href="#main-content">Skip to content</a>
       <nav className="frame nav-inner" aria-label="Main navigation">
         <Wordmark />
-        <div className="desktop-links">{links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
+        <div className="desktop-links">{links.slice(0, 3).map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
         <div className="nav-actions"><ThemeToggle /><a href="#contact" className="nav-cta" onClick={() => setOpen(false)}>Get in touch <Arrow /></a>
           <button className="menu-button" ref={trigger} aria-controls="mobile-links" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         </div>
         <div id="mobile-links" className="mobile-links" hidden={!open}>{[...links, ['Contact', '#contact']].map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label} <Arrow /></a>)}</div>
       </nav>
-      <div className="reading-progress" aria-hidden="true" />
     </header>
   )
 }

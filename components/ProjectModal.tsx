@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import type { Project } from '@/data/projects'
+import Image from 'next/image'
 import { Arrow, Tags } from './Studio'
 
 export default function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
@@ -24,8 +25,12 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
     if (e.target === e.currentTarget) onClose()
   }}>
     <div className="case-inner">
-      <div className="case-bar"><span className="eyebrow">Case study · {project.kind ?? project.status}</span><button onClick={onClose} aria-label="Close case study" className="close-button">×</button></div>
+      <div className="case-bar"><span className="eyebrow">Case study · {project.kind ?? project.status}</span><button onClick={onClose} className="close-button" autoFocus>Close</button></div>
       <div className="case-body"><h2 id="case-title">{project.name}</h2><p>{project.description}</p>
+        {project.id === 'tradesman' && <div className="case-screens">
+          <Image src="/work/tradesman-quotes.webp" width={1200} height={750} unoptimized alt="Tradesman quoting dashboard" />
+          <Image src="/work/tradesman-document.webp" width={1200} height={750} unoptimized alt="Itemised quote document generated in Tradesman" />
+        </div>}
         {project.demo && <video className="project-demo" controls playsInline preload="none" poster={project.demo.poster} src={project.demo.video} aria-label={project.name + ' dashboard walkthrough'} />}
         {project.contribution && <><h3>My contribution</h3><p>{project.contribution}</p></>}
         {project.metrics && <dl className="metrics">{project.metrics.map(m => <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>)}</dl>}

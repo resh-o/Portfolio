@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, FormEvent } from 'react'
-import { Arrow, SectionHeading } from './Studio'
+import { Arrow } from './Studio'
 
 const EMAIL = 'reshaangovender@gmail.com'
 
@@ -59,8 +59,7 @@ export default function Contact() {
     }
 
   return <section id="contact" className="contact-panel"><div className="frame section">
-    <SectionHeading>Get in touch</SectionHeading>
-    <div className="contact-grid"><div className="contact-info"><p className="statement">Have a project in mind?</p>
+    <div className="contact-grid"><div className="contact-info"><h2>Get in touch</h2><p className="prose">Have a project in mind?</p>
       <a href={`mailto:${EMAIL}`} className="email-link">{EMAIL} <Arrow /></a>
       <div className="actions">{socials.map(s => <a key={s.label} className="text-link" href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}</div>
     </div>
