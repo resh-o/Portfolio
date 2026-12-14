@@ -1,0 +1,152 @@
+/* Keep the layout still as the header crosses from film to paper. */
+.portfolio-home:has(.motion-stage[data-intro="active"]) .brand-name { display: none; }
+.portfolio-home .masthead {
+  margin-bottom: calc(-1 * var(--chapter-masthead));
+  background: var(--paper);
+  backdrop-filter: none;
+}
+.portfolio-home .masthead:not([data-surface="page"]) {
+  --line: #ffffff80;
+  --accent: #ffcea6;
+  --wash: #ffffff27;
+  color: white;
+  border-color: transparent;
+  background: transparent;
+  text-shadow: 0 1px 6px #07111577;
+}
+.portfolio-home .masthead[data-surface="summary"] { background: #0b161b; }
+.masthead[data-surface="scene"]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -3rem;
+  z-index: -1;
+  background: linear-gradient(#030c13aa, #030c136e 48%, transparent);
+  pointer-events: none;
+}
+.masthead:not([data-surface="page"]) button, .masthead:not([data-surface="page"]) a { text-shadow: inherit; }
+.masthead:not([data-surface="page"]) .skip:focus { background: #07131c; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-home .masthead { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+}
+
+/* The invitation and project links fade with the bio. */
+.motion-intro { --strip-height: clamp(3rem, 6svh, 3.75rem); }
+@media (min-width: 44.01rem) {
+  /* Bring in the dark caption gradient only as the opening fades. */
+  .motion-stage[data-intro] .motion-stage-image::after {
+    opacity: calc(1 - .75 * var(--intro-opacity, 1));
+  }
+}
+.scroll-invite {
+  position: absolute;
+  bottom: calc(var(--strip-height) + clamp(1rem, 3.5svh, 2.8rem));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: .75rem;
+  font: 600 .73rem/1.3 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: white;
+  text-shadow: 0 1px 5px #071115;
+}
+.scroll-invite span {
+  width: 17px;
+  height: 27px;
+  border-radius: 10px;
+  border: 1.5px solid currentColor;
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+.scroll-invite span::before {
+  content: '';
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: scroll-cue 1.9s ease-in-out infinite;
+}
+@keyframes scroll-cue {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  22% { opacity: 1; }
+  72% { opacity: 0; transform: translateY(8px); }
+}
+.project-strip {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  background: transparent;
+  border-top: 1px solid rgb(255 255 255 / 45%);
+  color: #fff;
+  text-shadow: 0 1px 4px #071115;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.strip-window {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+}
+.strip-track {
+  display: flex;
+  justify-content: space-around;
+  flex: none;
+  min-width: 100%;
+  animation: project-roll 38s linear infinite;
+}
+.strip-track a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: .65rem;
+  padding-inline: clamp(1.5rem, 2.25vw, 4rem);
+  min-height: var(--strip-height);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  font-weight: 640;
+  letter-spacing: -.045em;
+}
+.strip-track svg { opacity: .85; flex: none; }
+.project-strip :focus-visible { outline: 2px solid var(--motion-gold); outline-offset: -4px; }
+.strip-track a:hover { color: var(--motion-gold); }
+@keyframes project-roll { to { transform: translateX(-100%); } }
+@media (hover: hover) {
+  .strip-window:hover .strip-track { animation-play-state: paused; }
+}
+@media (max-width: 44rem) {
+  .scroll-invite {
+    bottom: calc(var(--strip-height) + .65rem);
+    font-size: .66rem;
+  }
+  .scroll-invite span { height: 22px; width: 14px; padding-top: 3px; }
+  .strip-track { animation-duration: 28s; }
+  .strip-track a { padding-inline: 1.4rem; gap: .45rem; font-size: 1rem; }
+  .strip-track svg { width: 17px; }
+}
+@media (max-height: 36rem) and (orientation: landscape) {
+  .motion-intro { --strip-height: 44px; }
+  .scroll-invite { bottom: var(--strip-height); font-size: .64rem; }
+}
+
+/* A static list keeps all projects reachable without waiting for the loop. */
+.strip-window:has(:focus-visible) { mask-image: none; }
+.strip-window:has(:focus-visible) .strip-track { animation: none; flex-wrap: wrap; width: 100%; }
+.strip-window:has(:focus-visible) .strip-track[aria-hidden="true"] { display: none; }
+.strip-window:has(:focus-visible) a { padding-inline: .25rem; flex: 1 0 var(--static-item, 8rem); font-size: 1rem; white-space: normal; line-height: 1.15; }
+@media (max-width: 56rem) {
+  .motion-intro:has(.strip-window :focus-visible) .scroll-invite { opacity: 0; }
+}
+@media (max-width: 32rem) {
+  .strip-window { --static-item: 50%; }
+  .motion-intro:has(.strip-window :focus-visible) { padding-bottom: calc(3 * var(--strip-height) + 1rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-window { mask-image: none; }
+  .strip-track { animation: none; flex-wrap: wrap; width: 100%; }
+  .strip-track[aria-hidden="true"] { display: none; }
+  .strip-track a { padding-inline: .25rem; flex: 1 0 var(--static-item, 8rem); font-size: 1rem; white-space: normal; line-height: 1.15; }
+}

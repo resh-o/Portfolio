@@ -39,7 +39,7 @@ export const projects: Project[] = [
     name: 'Tradesman',
     tagline: 'A live, AI-powered quoting tool for South African tradespeople.',
     description:
-      'Describe a job in plain language and Tradesman returns a professional, itemised quote with realistic local pricing, ready to send in under 30 seconds. Built for the South African trades market and used by real tradespeople.',
+      'I designed Tradesman for South African tradespeople. Describe a job in plain language and it drafts an itemised quote with local pricing in under 30 seconds.',
     problem:
       'South African tradespeople lose hours building quotes by hand. Tradesman removes that friction: describe the job, the AI generates an accurate itemised quote with local pricing, and you send a professional document minutes later.',
     tech: ['Next.js', 'Supabase', 'Anthropic API', 'Groq API', 'Paystack', 'Resend', 'Google OAuth', 'Vercel'],
@@ -60,18 +60,18 @@ export const projects: Project[] = [
       'Automated quote delivery via Resend',
     ],
     learned:
-      'End-to-end SaaS architecture, orchestrating multiple AI and payment APIs, and the discipline of shipping a real product that people rely on to get paid.',
+      'I learned how to connect AI-generated estimates, Paystack billing and email delivery in one application.',
     featured: true,
     year: '2026',
   },
   {
     no: '02',
     id: 'smart-hydro',
-    name: 'SmartHydro',
+    name: 'Smart Hydro',
     kind: 'Team project',
     tagline: 'An IoT hydroponics system for growers in Namibia.',
     description:
-      'SmartHydro connects a growing system to a web dashboard and an Android app. Our team designed it for hydroponic growers in Namibia, with an ESP32 at the growing unit and a shared API behind both apps.',
+      'Smart Hydro connects a growing system to a web dashboard and an Android app. Our team designed it for hydroponic growers in Namibia, with an ESP32 at the growing unit and a shared API behind both apps.',
     problem:
       'Operators need to see what is happening at the growing unit. The device, the web dashboard and the phone app all need a consistent view of the same system.',
     contribution:

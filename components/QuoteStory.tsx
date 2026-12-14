@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import { Arrow } from './Studio'
 
 const steps = [
   {
@@ -40,7 +39,7 @@ export default function QuoteStory() {
         <p>{step.copy}</p>
       </div>
       <button className="text-link quote-next" type="button" onClick={() => setActive((active + 1) % steps.length)}>
-        {active < steps.length - 1 ? steps[active + 1].action : 'Start again'} <Arrow direction="right" />
+        {active < steps.length - 1 ? steps[active + 1].action : 'Start again'}
       </button>
     </div>
     <div className="quote-stage">

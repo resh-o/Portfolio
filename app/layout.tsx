@@ -11,13 +11,13 @@ const hanken = localFont({
 
 const title = 'Reshaan Govender, Developer & Builder'
 const description =
-  'Software projects by Reshaan Govender in Gqeberha, South Africa. Explore SmartHydro, the Smart-X satellite dashboard, Odyssey and Tradesman.'
+  'Software projects by Reshaan Govender in Gqeberha, South Africa. Explore Smart Hydro, the Smart-X satellite dashboard, Odyssey and Tradesman.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://reshaan.com'),
   title,
   description,
-  keywords: ['Reshaan Govender', 'developer', 'builder', 'portfolio', 'Next.js', 'AI', 'South Africa', 'Gqeberha', 'SmartHydro', 'Smart-X', 'Odyssey', 'Tradesman'],
+  keywords: ['Reshaan Govender', 'developer', 'builder', 'portfolio', 'Next.js', 'AI', 'South Africa', 'Gqeberha', 'Smart Hydro', 'Smart-X', 'Odyssey', 'Tradesman'],
   authors: [{ name: 'Reshaan Govender' }],
   creator: 'Reshaan Govender',
   openGraph: {

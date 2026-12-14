@@ -8,8 +8,13 @@ export function Arrow({ direction = 'up-right' }: { direction?: 'up-right' | 'ri
   )
 }
 
-export function Wordmark() {
-  return <a className="wordmark" href="/#top" aria-label="Reshaan Govender, back to top"><span aria-hidden="true">rg<i>.</i></span> Reshaan Govender</a>
+export function HomeLogo() {
+  return (
+    <a className="home-logo" href="/#top" aria-label="Reshaan Govender, back to top">
+      <span className="brand-symbol" aria-hidden="true" />
+      <span className="brand-name">Reshaan Govender</span>
+    </a>
+  )
 }
 
 export function SectionHeading({ children, aside }: { children: ReactNode; aside?: ReactNode }) {

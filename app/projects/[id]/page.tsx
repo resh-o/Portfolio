@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import { Arrow, Tags } from '@/components/Studio'
+import { Tags } from '@/components/Studio'
 import TradesmanWalkthrough from '@/components/TradesmanWalkthrough'
 import { projects } from '@/data/projects'
 
@@ -57,14 +57,14 @@ export default function ProjectPage({ params }: PageProps) {
   if (!project) notFound()
   const next = projects[(index + 1) % projects.length]
   const flow = flows[project.id]
-  const cover = project.id === 'tradesman' ? '/work/film/workshop.webp' : project.demo?.poster
+  const cover = project.id === 'tradesman' ? '/work/tradesman/poster-hq.webp' : project.demo?.poster
 
   return (
     <div id="top">
       <Navigation />
       <main id="main-content">
         <header className="project-header frame">
-          <Link className="text-link project-back" href="/#library"><span aria-hidden="true">←</span> All projects</Link>
+          <Link className="text-link project-back" href="/#library">All projects</Link>
           <div className="project-header-grid">
             <div>
               <p className="eyebrow">{project.kind ?? project.status ?? 'Project'} · {project.year}</p>
@@ -73,10 +73,9 @@ export default function ProjectPage({ params }: PageProps) {
             <div>
               <p className="project-lede">{project.tagline}</p>
               <div className="project-links">
-                {project.liveSiteUrl && <a className="btn primary" href={project.liveSiteUrl}>Visit live site <Arrow /></a>}
-                {(project.demo || project.id === 'tradesman') && <a className="text-link" href="#demo">See the product <Arrow direction="down" /></a>}
-                {project.github && <a className="text-link" href={project.github}>Source code <Arrow /></a>}
-                {project.id === 'solar-system' && <Link className="btn primary" href="/playground#orbits">Try the orbit study <Arrow /></Link>}
+                {project.liveSiteUrl && <a className="btn primary" href={project.liveSiteUrl} target="_blank" rel="noreferrer">Visit live site</a>}
+                {(project.demo || project.id === 'tradesman') && <a className="text-link" href="#demo">See the product</a>}
+                {project.github && <a className="text-link" href={project.github} target="_blank" rel="noreferrer">Source code</a>}
               </div>
             </div>
           </div>
@@ -109,7 +108,7 @@ export default function ProjectPage({ params }: PageProps) {
             <section><h2>Built with</h2><Tags items={project.tech} /></section>
           </div>
           <Link className="project-next" href={`/projects/${next.id}`}>
-            <span><span className="eyebrow">Next project</span><strong>{next.name}</strong></span><Arrow />
+            <span><span className="eyebrow">Next project</span><strong>{next.name}</strong></span>
           </Link>
         </div>
       </main>

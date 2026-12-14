@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#292724"/><text x="6" y="45" fill="#f4f1eb" font-family="Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-4">rg</text><circle cx="53" cy="44" r="3" fill="#e1ad90"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#102426"/>
+  <g fill="#fffaf0" transform="translate(5 5) scale(.84375)">
+    <path id="facet" d="M29 1.15A31 31 0 0 0 1.15 29H16L29 16Z"/>
+    <use href="#facet" transform="rotate(90 32 32)"/>
+    <use href="#facet" transform="rotate(180 32 32)"/>
+    <use href="#facet" transform="rotate(270 32 32)"/>
+    <path fill="#ffab79" d="M32 22L42 32L32 42L22 32Z"/>
+  </g>
+</svg>

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, FormEvent } from 'react'
-import { Arrow } from './Studio'
 
 const EMAIL = 'reshaangovender@gmail.com'
 
@@ -16,7 +15,7 @@ const empty = { name: '', email: '', message: '' }
 
 export default function Contact() {
   const [state, setState] = useState<FormState>('idle')
-  const [copyStatus, setCopyStatus] = useState('')
+  const [copied, setCopied] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [values, setValues] = useState(empty)
 
@@ -59,27 +58,55 @@ export default function Contact() {
       }
     }
 
-  return <section id="contact" className="contact-panel"><div className="frame section">
-    <div className="contact-grid"><div className="contact-info"><h2>Let’s build something.</h2><p className="prose">Have a project or a role in mind? I’d like to hear about it.</p>
-      <a href={`mailto:${EMAIL}`} className="email-link">{EMAIL} <Arrow /></a>
-      <div className="copy-email"><button type="button" className="text-link" onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(EMAIL)
-          setCopyStatus('Email copied.')
-        } catch {
-          setCopyStatus('Select the email address to copy it.')
-        }
-      }}>Copy email</button><span role="status">{copyStatus}</span></div>
-      <div className="actions">{socials.map(s => <a key={s.label} className="text-link" href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}</div>
-    </div>
-    {state === 'success' ? <div className="form-success" role="status"><h3>Message sent.</h3><p>Thanks for reaching out. I’ll get back to you soon.</p></div> :
-      <form onSubmit={handleSubmit} noValidate className="contact-form">
-        <label>Name<input id="name" autoComplete="name" required placeholder="Your name" value={values.name} onChange={set('name')} /></label>
-        <label>Email<input id="email" type="email" autoComplete="email" required placeholder="you@example.com" value={values.email} onChange={set('email')} /></label>
-        <label className="wide">Message<textarea id="message" required rows={4} placeholder="What are you working on?" value={values.message} onChange={set('message')} /></label>
-        {errorMsg && <p className="form-error wide" role="alert">{errorMsg}</p>}
-        <button className="btn primary" disabled={state === 'loading'}>{state === 'loading' ? 'Sending…' : 'Send message'} <Arrow /></button>
-      </form>}
-    </div>
-  </div></section>
+  return (
+    <section id="contact" className="contact-panel">
+      <div className="frame section">
+        <div className="contact-grid">
+          <div className="contact-info">
+            <h2>Let’s build something.</h2>
+            <p className="prose">Have a project or a role in mind? I’d like to hear about it.</p>
+            <a href={`mailto:${EMAIL}`} className="email-link">{EMAIL}</a>
+            <div className="contact-meta">
+              <button
+                type="button"
+                className="text-link"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(EMAIL)
+                    setCopied(true)
+                    setTimeout(() => setCopied(false), 2000)
+                  } catch {
+                    setCopied(false)
+                  }
+                }}
+              >
+                {copied ? 'Copied' : 'Copy email'}
+              </button>
+              {socials.map(s => (
+                <a key={s.label} className="text-link" href={s.href} target="_blank" rel="noreferrer">
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          {state === 'success' ? (
+            <div className="form-success" role="status">
+              <h3>Message sent.</h3>
+              <p>Thanks for reaching out. I’ll get back to you soon.</p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="contact-form">
+              <label>Name<input id="name" autoComplete="name" required placeholder="Your name" value={values.name} onChange={set('name')} /></label>
+              <label>Email<input id="email" type="email" autoComplete="email" required placeholder="you@example.com" value={values.email} onChange={set('email')} /></label>
+              <label className="wide">Message<textarea id="message" required rows={4} placeholder="What are you working on?" value={values.message} onChange={set('message')} /></label>
+              {errorMsg && <p className="form-error wide" role="alert">{errorMsg}</p>}
+              <button className="btn primary" disabled={state === 'loading'}>
+                {state === 'loading' ? 'Sending…' : 'Send message'}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  )
 }

@@ -16,7 +16,7 @@ export default function FeaturedProject({ project, live }: { project: Project; l
           <h3 id={title}>{project.name}</h3>
           <p>{project.tagline}</p>
           <div className="world-actions">
-            <Link className="btn world-cta" href={`/projects/${id}`} aria-label={`Read the ${project.name} case study`}>View case study <Arrow /></Link>
+            <Link className="btn world-cta" href={`/projects/${id}`} aria-label={`Read the ${project.name} case study`}>View case study</Link>
             {(id === 'tradesman' || id === 'smart-x') && <Link className="world-demo-link" href={`/projects/${id}#demo`}>See the product <Arrow direction="right" /></Link>}
           </div>
         </div>

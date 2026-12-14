@@ -23,7 +23,7 @@ export default function PortfolioStory() {
         </header>
         <QuoteStory />
         <div className="chapter-links">
-          <Link href="/projects/tradesman" className="btn primary">Read the Tradesman case study <Arrow /></Link>
+          <Link href="/projects/tradesman" className="btn primary">Read the Tradesman case study</Link>
           <a href="https://tradesman.to" className="text-link">Visit Tradesman <Arrow /></a>
         </div>
       </div>
@@ -42,7 +42,7 @@ export default function PortfolioStory() {
             <p className="eyebrow">Smart-X · Satellite operations</p>
             <h3>Where is it, and how is it doing?</h3>
             <p>I built the telemetry API and dashboard that bring orbital positions and simulated health readings into one view.</p>
-            <Link href="/projects/smart-x#demo" className="btn story-button">Watch the dashboard demo <Arrow /></Link>
+            <Link href="/projects/smart-x#demo" className="btn story-button">Watch the dashboard demo</Link>
             <Link href="/projects/smart-x" className="story-link">Read the case study <Arrow direction="right" /></Link>
           </div>
           <figure className="orbit-feature-screen">
@@ -52,11 +52,11 @@ export default function PortfolioStory() {
         </article>
         <div className="systems-grid">
           <article id="work-smart-hydro" className="system-card hydro-card">
-            <p className="eyebrow">SmartHydro · Connected hardware</p>
+            <p className="eyebrow">Smart Hydro · Connected hardware</p>
             <h3>One greenhouse. Two ways to monitor it.</h3>
             <p>I helped connect the growing unit to a shared backend for the web dashboard and Android app.</p>
-            <ol className="system-flow" aria-label="SmartHydro system flow"><li>ESP32</li><li>Shared API</li><li>Web and Android</li></ol>
-            <Link href="/projects/smart-hydro" className="text-link">Explore SmartHydro <Arrow /></Link>
+            <ol className="system-flow" aria-label="Smart Hydro system flow"><li>ESP32</li><li>Shared API</li><li>Web and Android</li></ol>
+            <Link href="/projects/smart-hydro" className="text-link">Explore Smart Hydro <Arrow /></Link>
           </article>
           <article id="work-odyssey" className="system-card odyssey-card">
             <p className="eyebrow">Odyssey · Offline Android app</p>

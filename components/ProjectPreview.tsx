@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { featuredProjects } from '@/data/projects'
-import { Arrow } from './Studio'
 
 const covers: Record<string, { src: string; position: string }> = {
   tradesman: { src: '/work/workshop.webp', position: '60% 50%' },
@@ -24,7 +23,6 @@ export default function ProjectPreview() {
           sizes="(max-width: 760px) 90vw, 52vw" style={{ objectPosition: cover.position }} />
         <span className="preview-caption">
           <span><small className="eyebrow">{project.year} · {project.kind ?? project.status}</small><strong>{project.name}</strong></span>
-          <span className="preview-arrow"><Arrow /></span>
         </span>
       </a>
       <div className="preview-controls" role="group" aria-label="Preview a project">
