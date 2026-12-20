@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
+import './cv.css'
 
 const hanken = localFont({
   src: '../public/fonts/hanken-grotesk-latin.woff2',

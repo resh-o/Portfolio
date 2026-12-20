@@ -1,3 +1,4 @@
+import CvRequest from './CvRequest'
 import Image from 'next/image'
 import Link from 'next/link'
 import { MapPin } from 'lucide-react'
@@ -45,6 +46,7 @@ export default function About() {
                 Lately I’ve been experimenting with running language models locally.
               </p>
             </div>
+            <CvRequest className="btn primary" />
           </div>
         </div>
         <Academics />

@@ -1,5 +1,6 @@
 'use client'
 
+import CvRequest from './CvRequest'
 import { useState, FormEvent } from 'react'
 
 const EMAIL = 'reshaangovender@gmail.com'
@@ -67,6 +68,7 @@ export default function Contact() {
             <p className="prose">Have a project or a role in mind? I’d like to hear about it.</p>
             <a href={`mailto:${EMAIL}`} className="email-link">{EMAIL}</a>
             <div className="contact-meta">
+              <CvRequest className="text-link" />
               <button
                 type="button"
                 className="text-link"
