@@ -5,7 +5,7 @@ import { BlobPreconditionFailedError, get, put } from '@vercel/blob'
 import { Resend } from 'resend'
 
 export const preview = process.env.CV_PREVIEW === '1' && !process.env.VERCEL
-const sender = process.env.CV_FROM
+const sender = process.env.CV_FROM?.trim()
 export const owner = 'reshaangovender@gmail.com'
 export const origin = preview ? 'http://127.0.0.1:' + (process.env.PORT || '3000') : 'https://www.reshaan.com'
 const outbox = join(process.cwd(), 'out', 'cv-outbox')
@@ -99,12 +99,21 @@ export async function deliver(id: string, mail: Letter) {
       mail.html || ('To: ' + mail.to + '\n' + mail.text), { mode: 0o600 })
     return
   }
-  const result = await new Resend(process.env.RESEND_API_KEY).emails.send({
+  const result = await new Resend(process.env.RESEND_API_KEY?.trim()).emails.send({
     ...message, from: sender!,
     attachments: attachment ? [{ filename: 'Reshaan-Govender-CV.pdf', content: attachment.toString('base64') }] : undefined,
   }, { idempotencyKey: id })
   if (result.error || !result.data?.id) {
-    console.error('[cv] Resend delivery failed', result.error?.name || 'no-id')
+    // Provider messages may include an email address. Record the category only.
+    const reason = result.error?.message || ''
+    const category = /api key/i.test(reason) ? 'api-key'
+      : /domain.*verif|verify.*domain/i.test(reason) ? 'sender-domain'
+      : /from/i.test(reason) ? 'from-address'
+      : /permission|restricted/i.test(reason) ? 'permission'
+      : /idempotency/i.test(reason) ? 'idempotency'
+      : /attachment/i.test(reason) ? 'attachment'
+      : /recipient|to. field/i.test(reason) ? 'recipient' : 'other'
+    console.error('[cv] Resend delivery failed', result.error?.statusCode, result.error?.name, category)
     throw new Error('Email unavailable')
   }
 }

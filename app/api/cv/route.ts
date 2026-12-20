@@ -66,7 +66,12 @@ async function requestCV(data: Record<string, unknown>, req: NextRequest) {
         button('approve','Approve &amp; send CV','#195345') + button('decline','Decline','#494f53') + '</main>',
     })
   } catch {
-    await remove(key)
+    // Keep the IP limit, but allow this address to retry after a delivery failure.
+    await transact(entries => {
+      delete entries[key]
+      delete entries[mailKey]
+      return { save: true, result: undefined }
+    })
     return unavailable()
   }
   return reply(200, preview ? 'Saved to the local preview inbox. No email was sent.' :
