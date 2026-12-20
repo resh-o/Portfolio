@@ -16,6 +16,7 @@ let state
 let version = 1
 const sent = []
 let rejectOnce = false
+let unverified = false
 const { MockAgent, setGlobalDispatcher } = createRequire(import.meta.url)('undici')
 const mock = new MockAgent()
 mock.disableNetConnect()
@@ -41,6 +42,9 @@ globalThis.fetch = async (url, opts) => {
   const id = new Headers(opts.headers).get('Idempotency-Key')
   assert(id)
   sent.push({ body, id })
+  if (unverified && body.from === process.env.CV_FROM) {
+    return Response.json({ message: 'The domain is not verified', statusCode: 403, name: 'validation_error' }, { status: 403 })
+  }
   if (rejectOnce) {
     rejectOnce = false
     return Response.json({ message: 'Temporary outage' }, { status: 503 })
@@ -82,3 +86,16 @@ assert.equal(sent[2].body.attachments[0].content, pdf.toString('base64'))
 assert.equal(await post('approve', { token }), 410)
 assert.equal(sent.length, 3)
 console.log('Private build trace, missing storage, owner review, mocked provider failure and safe retry passed.')
+
+unverified = true
+assert.equal(await post('request', { name: 'Test', email: 'another@example.invalid' }), 200)
+assert.equal(sent.length, 5)
+assert.equal(sent[4].body.to, 'reshaangovender@gmail.com')
+assert.match(sent[4].body.from, /onboarding@resend.dev/)
+assert.equal(sent[4].body.attachments, undefined)
+const nextToken = sent[4].body.html.match(/review#([a-f0-9]{64})-approve/)[1]
+assert.equal(await post('approve', { token: nextToken }), 503)
+assert.equal(sent.length, 6)
+assert.equal(sent[5].body.to, 'another@example.invalid')
+assert.equal(sent[5].body.from, process.env.CV_FROM)
+console.log('Sender fallback is limited to the owner.')

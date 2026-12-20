@@ -17,3 +17,5 @@ After building, run `node scripts/check-cv-delivery.mjs` from the project root t
 3. Check the owner and canonical domain in `app/api/cv/store.ts` before deploying. Approve a request from an address you control and verify receipt. Test decline separately.
 
 The site reads the PDF from `cv/document.pdf` only after approval. The private file `cv/state.json` contains hashed limits and encrypted request details. The key for each request stays in the link sent to the owner. Conditional writes prevent competing decisions. After successful delivery or decline, the server removes the request. Unanswered requests expire after 24 hours and are pruned on the next write. Never replace the state file while requests are pending. The email provider and private mailbox can retain messages longer. Check the recipient before approving because they can keep or forward the document.
+
+If Resend explicitly rejects the sending domain, the site tries the contact form’s testing sender only for mail addressed to the account owner. External recipients always require the verified sender.

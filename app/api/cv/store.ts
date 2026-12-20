@@ -99,10 +99,19 @@ export async function deliver(id: string, mail: Letter) {
       mail.html || ('To: ' + mail.to + '\n' + mail.text), { mode: 0o600 })
     return
   }
-  const result = await new Resend(process.env.RESEND_API_KEY?.trim()).emails.send({
-    ...message, from: sender!,
+  const client = new Resend(process.env.RESEND_API_KEY?.trim())
+  const send = (from: string, idempotencyKey: string) => client.emails.send({
+    ...message, from,
     attachments: attachment ? [{ filename: 'Reshaan-Govender-CV.pdf', content: attachment.toString('base64') }] : undefined,
-  }, { idempotencyKey: id })
+  }, { idempotencyKey })
+  let result = await send(sender!, id)
+  // The contact form's testing sender is allowed only for the account owner.
+  // Never redirect a visitor's CV or retry an ambiguous network failure.
+  if (mail.to === owner && result.error?.statusCode === 403 &&
+      /domain.*verif|verify.*domain/i.test(result.error.message)) {
+    console.warn('[cv] Sender domain unavailable. Using owner-only mail.')
+    result = await send('Reshaan Govender <onboarding@resend.dev>', id + '-owner')
+  }
   if (result.error || !result.data?.id) {
     // Provider messages may include an email address. Record the category only.
     const reason = result.error?.message || ''
