@@ -1,11 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
-// Update `from` to "Portfolio Contact <contact@reshaan.com>" once a custom domain is verified in Resend.
-const FROM = 'Portfolio Contact <onboarding@resend.dev>'
+const FROM = 'Portfolio Contact <contact@reshaan.com>'
 const TO = 'reshaangovender@gmail.com'
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function sendFailure() {
+  return NextResponse.json(
+    { error: 'Failed to send message. Please email me directly.' },
+    { status: 500 },
+  )
+}
 
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null)
@@ -26,19 +32,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Message is required.' }, { status: 400 })
   }
 
-  const apiKey = process.env.RESEND_API_KEY
+  const apiKey = process.env.RESEND_API_KEY?.trim()
   if (!apiKey) {
     console.warn('[contact] RESEND_API_KEY is not set. Email not sent.')
-    return NextResponse.json(
-      { error: 'Failed to send message. Please email me directly.' },
-      { status: 500 },
-    )
+    return sendFailure()
   }
 
   const resend = new Resend(apiKey)
 
   try {
-    const { error } = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: FROM,
       to: TO,
       replyTo: email.trim(),
@@ -52,13 +55,13 @@ export async function POST(request: NextRequest) {
       ].join('\n'),
     })
 
-    if (error) throw error
+    if (error || !data?.id) {
+      console.error('[contact] Email not accepted:', error?.name ?? 'missing message ID', error?.statusCode)
+      return sendFailure()
+    }
     return NextResponse.json({ success: true })
-  } catch (err) {
-    console.error('[contact] Resend error:', err)
-    return NextResponse.json(
-      { error: 'Failed to send message. Please email me directly.' },
-      { status: 500 },
-    )
+  } catch {
+    console.error('[contact] Could not submit email to Resend.')
+    return sendFailure()
   }
 }
